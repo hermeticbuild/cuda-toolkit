@@ -4,7 +4,7 @@ load(
     "//cuda:redist_proxy_targets.bzl",
     "REPO_PUBLIC_TARGETS",
 )
-load("//cuda:repository_metadata.bzl", "write_repo_bazel")
+load("//cuda:repository_metadata.bzl", "reproducible_repo_metadata", "write_repo_bazel")
 
 def _proxy_package_name(repo_name):
     return repo_name.removeprefix("cuda_")
@@ -112,7 +112,7 @@ def _cuda_redist_repository_impl(repository_ctx):
         "CUDA_VERSION = \"{}\"".format(repository_ctx.attr.cuda_version),
     )
 
-    return repository_ctx.repo_metadata(reproducible = True)
+    return reproducible_repo_metadata(repository_ctx)
 
 cuda_redist_repository = repository_rule(
     implementation = _cuda_redist_repository_impl,

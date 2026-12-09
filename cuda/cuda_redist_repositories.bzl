@@ -9,7 +9,7 @@ load(
     "//cuda:redist_proxy_targets.bzl",
     "REPO_PUBLIC_TARGETS",
 )
-load("//cuda:repository_metadata.bzl", "write_repo_bazel")
+load("//cuda:repository_metadata.bzl", "reproducible_repo_metadata", "write_repo_bazel")
 
 _PLATFORM_SPECS = {
     "linux_amd64": {
@@ -312,7 +312,7 @@ def _cuda_component_repository_impl(repository_ctx):
         _version_bzl_content(component_version, lib_versions, lib_soname_versions),
     )
 
-    return repository_ctx.repo_metadata(reproducible = True)
+    return reproducible_repo_metadata(repository_ctx)
 
 cuda_component_repository = repository_rule(
     implementation = _cuda_component_repository_impl,

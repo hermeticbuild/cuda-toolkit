@@ -45,3 +45,9 @@ jobs:
       - name: Bazel analyze static smoke targets (${{ matrix.cuda_version }})
         working-directory: e2e
         run: bazel build //:cudnn_static_smoke //:cufile_static_smoke --nobuild --platforms //:platform_linux_amd64_cuda_${{ matrix.cuda_version }}
+      - name: Resolve CUDA libdevice on Bazel 8.0.0
+        if: matrix.cuda_version == '12_8_1'
+        working-directory: e2e
+        env:
+          USE_BAZEL_VERSION: "8.0.0"
+        run: bazel cquery @cuda//cuda:libdevice --output=files --lockfile_mode=off --platforms //:platform_linux_amd64_cuda_12_8_1
