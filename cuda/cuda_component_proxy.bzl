@@ -1,7 +1,6 @@
-
 """Repository rule for a single CUDA component proxy repository."""
 
-load("//cuda:repository_metadata.bzl", "write_repo_bazel")
+load("//cuda:repository_metadata.bzl", "reproducible_repo_metadata", "write_repo_bazel")
 
 def _normalize_repo_name(repo_name):
     return repo_name.removeprefix("@")
@@ -73,7 +72,7 @@ def _cuda_component_proxy_impl(repository_ctx):
         _version_bzl_content(repository_ctx.attr.version),
     )
 
-    return repository_ctx.repo_metadata(reproducible = True)
+    return reproducible_repo_metadata(repository_ctx)
 
 cuda_component_proxy = repository_rule(
     implementation = _cuda_component_proxy_impl,

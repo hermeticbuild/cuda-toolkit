@@ -15,6 +15,8 @@ It is meant to be consumed by other Bazel projects, notably rulesets and toolcha
 
 ## Supported versions
 
+Bazel 8.0.0 or newer is required.
+
 Supported versions are defined in:
 - `cuda/cuda_redist_versions.json`
 - `cudnn/cudnn_redist_versions.json`
