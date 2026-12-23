@@ -9,6 +9,14 @@ filegroup(
     name = "cuda_package_metadata",
 )
 
+filegroup(
+    name = "binary_tools",
+    srcs = [
+        "@cuda//cuobjdump:cuobjdump",
+        "@cuda//nvdisasm:nvdisasm",
+    ],
+)
+
 SMOKE_CUDA_VERSIONS = [
     "12.8.1",
     "12.9.1",

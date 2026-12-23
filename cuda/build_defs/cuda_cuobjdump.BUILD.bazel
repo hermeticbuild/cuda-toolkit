@@ -1,0 +1,7 @@
+"""BUILD definitions for cuda_cuobjdump package"""
+
+filegroup(
+    name = "cuobjdump",
+    srcs = ["bin/cuobjdump"],
+    visibility = ["//visibility:public"],
+)

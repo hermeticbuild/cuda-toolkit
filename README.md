@@ -36,6 +36,8 @@ These proxy targets are platform-aware and resolve to the correct concrete packa
 
 For example, `@cuda//nvcc:ptxas` used from an attribute with `cfg = "exec"` resolves automatically to the appropriate execution-platform binary.
 
+Use `@cuda//cuobjdump:cuobjdump` and `@cuda//nvdisasm:nvdisasm` to access the CUDA binary inspection tools. When dumping SASS, make `nvdisasm` available on `cuobjdump`'s execution `PATH`.
+
 ## Recommended usage
 
 Example `MODULE.bazel` setup:

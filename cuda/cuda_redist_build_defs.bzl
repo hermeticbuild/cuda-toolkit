@@ -39,6 +39,12 @@ COMPONENTS_REGISTRY = {
             "11": "//cuda/build_defs:cuda_cudart.BUILD.bazel",
         },
     },
+    "cuda_cuobjdump": {
+        "repo_name": "cuda_cuobjdump",
+        "version_to_template": {
+            "any": "//cuda/build_defs:cuda_cuobjdump.BUILD.bazel",
+        },
+    },
     "cuda_culibos": {
         "repo_name": "cuda_culibos",
         "version_to_template": {

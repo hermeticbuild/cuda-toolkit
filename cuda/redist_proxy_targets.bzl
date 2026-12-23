@@ -80,6 +80,7 @@ REPO_PUBLIC_TARGETS = {
         "headers",
     ],
     "cuda_culibos": ["culibos_static"],
+    "cuda_cuobjdump": ["cuobjdump"],
     "cuda_cufft": ["cufft_shared_library", "cufft_interface_library", "cufft", "cufft_system", "cufft_static", "cufft_static_nocallback", "cufftw_shared_library", "cufftw_interface_library", "cufftw", "cufftw_system", "cufftw_static", "header_list", "headers", "shared_library_files"],
     "cuda_cufile": ["cufile_shared_library", "cufile_interface_library", "cufile_static_library", "cufile", "cufile_system", "cufile_static", "header_list", "headers", "shared_library_files"],
     "cuda_cupti": ["cupti_shared_library", "cupti_interface_library", "cupti", "cupti_system", "cupti_static", "checkpoint_shared_library", "checkpoint_interface_library", "checkpoint", "checkpoint_system", "nvperf_host_shared_library", "nvperf_host_interface_library", "nvperf_host", "nvperf_host_system", "nvperf_host_static", "nvperf_target_shared_library", "nvperf_target_interface_library", "nvperf_target", "nvperf_target_system", "pcsamplingutil_shared_library", "pcsamplingutil_interface_library", "pcsamplingutil", "pcsamplingutil_system", "header_list", "headers", "cuda_cupti", "shared_library_files"],
